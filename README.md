@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/JavaScript-optional-e0a526" alt="JavaScript optional">
 </p>
 
-<p align="center"><b>A clean, modern look for your web server's directory listing.</b></p>
+<p align="center"><b>A clean, modern look for nginx, Apache and Caddy directory listings.</b></p>
 
 ![Shelf](docs/screenshot-light.png)
 
