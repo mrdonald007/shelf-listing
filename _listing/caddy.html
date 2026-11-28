@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{html .Name}}</title>
+<link rel="icon" href="/_listing/favicon.svg?v=1.1" type="image/svg+xml">
+<link rel="stylesheet" href="/_listing/style.css?v=1.1">
+<script src="/_listing/enhance.js?v=1.1" defer></script>
+</head>
+<body>
+<header class="site"><a href="/" class="site-name">Archive</a></header>
+<main class="listing">
+<h1>{{range $i, $crumb := .Breadcrumbs}}{{if $i}}<span class="sep">/</span>{{end}}<a href="{{html $crumb.Link}}">{{if eq $crumb.Text "/"}}Home{{else}}{{html $crumb.Text}}{{end}}</a>{{end}}</h1>
+<table class="listing-table">
+<thead><tr><th class="name">Name</th><th class="date">Date</th><th class="size">Size</th></tr></thead>
+<tbody>
+{{- if .CanGoUp}}
+<tr><td class="name"><a href="../">Parent folder</a></td><td class="date"></td><td class="size"></td></tr>
+{{- end}}
+{{- range .Items}}
+<tr><td class="name"><a href="{{html .URL}}">{{html (trimSuffix "/" .Name)}}</a></td><td class="date">{{.HumanModTime "02-Jan-2006 15:04"}}</td><td class="size">{{if not .IsDir}}{{.HumanSize}}{{end}}</td></tr>
+{{- end}}
+</tbody>
+</table>
+</main>
+<footer class="site">Powered by <a href="https://github.com/mrdonald007/shelf-listing">Shelf</a></footer>
+</body>
+</html>

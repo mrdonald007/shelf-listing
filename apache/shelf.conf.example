@@ -1,0 +1,21 @@
+# Shelf for Apache
+# Add this inside your <VirtualHost> block.
+# Change /srv/files to the folder you want to list,
+# and /srv/shelf/_listing to where you put the _listing folder.
+# Needs mod_autoindex and mod_alias (enabled by default on most installs).
+
+DocumentRoot /srv/files
+<Directory /srv/files>
+    Options +Indexes
+    Require all granted
+</Directory>
+
+Alias /_listing/ /srv/shelf/_listing/
+<Directory /srv/shelf/_listing>
+    Require all granted
+</Directory>
+
+IndexOptions FancyIndexing FoldersFirst IgnoreCase NameWidth=* Charset=UTF-8 SuppressHTMLPreamble SuppressIcon SuppressRules SuppressDescription SuppressColumnSorting
+HeaderName /_listing/header.html
+ReadmeName /_listing/footer.html
+IndexIgnore .??* *~

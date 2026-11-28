@@ -1,0 +1,19 @@
+# Shelf for Caddy
+# Change /srv/files to the folder you want to list,
+# and /srv/shelf/_listing to where you put the _listing folder.
+
+example.com {
+    # Shelf's styles, script and icons
+    handle_path /_listing/* {
+        root * /srv/shelf/_listing
+        file_server
+    }
+
+    # The listing itself
+    handle {
+        root * /srv/files
+        file_server {
+            browse /srv/shelf/_listing/caddy.html
+        }
+    }
+}
